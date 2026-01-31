@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Character Info - Startup Dog</title>
+    <style>
+        body { background-color: #12122b; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; }
+        .info-card { width: 100%; max-width: 380px; background: #1e1e3f; border-radius: 30px; padding: 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); text-align: center; box-sizing: border-box; }
+        
+        .char-display {
+            width: 100%; height: 260px; background: linear-gradient(to bottom, #2a2a5a, #1e1e3f);
+            border-radius: 20px; position: relative; margin-bottom: 20px; overflow: hidden;
+        }
+
+        .char-display img { position: absolute; transform: translate(-50%, -50%); object-fit: contain; transition: all 0.2s; display: none; }
+
+        /* 위치 및 크기 세팅 */
+        #wing { width: 90%; height: 90%; z-index: 1; top: 50%; left: 50%; }
+        #cape { width: 65%; height: 65%; z-index: 2; top: 55%; left: 50%; }
+        #character { width: 75%; height: 75%; z-index: 3; top: 50%; left: 50%; display: block; } /* 강아지만 display: block */
+        #shield { width: 40%; height: 40%; z-index: 4; top: 60%; left: 20%; }
+        #staff { width: 75%; height: 75%; z-index: 5; top: 50%; left: 80%; }
+        #pet { width: 35%; height: 35%; z-index: 6; top: 80%; left: 80%; }
+
+        .inventory { background: #25254d; border-radius: 20px; padding: 15px; text-align: left; max-height: 400px; overflow-y: auto; }
+        .tab-title { font-size: 14px; color: #a366ff; font-weight: bold; margin: 15px 0 8px; border-bottom: 1px solid #3d3d7a; padding-bottom: 5px; }
+        .item-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+        .item-btn { background: #2d2d5a; border: 1px solid #3d3d7a; color: #ccc; padding: 10px 2px; border-radius: 10px; cursor: pointer; font-size: 11px; outline: none; }
+        .item-btn:hover { background: #3d3d7a; }
+        .item-btn.active { background: #a366ff; color: white; border-color: white; }
+
+        .name-tag { font-size: 22px; font-weight: bold; margin: 10px 0; }
+        .level-badge { background: #a366ff; color: white; padding: 4px 12px; border-radius: 15px; font-size: 14px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <div class="info-card">
+        <div class="char-display">
+            <img id="wing" src="wing_gold.png">
+            <img id="cape" src="cape.png">
+            <img id="character" src="dog.png">
+            <img id="shield" src="shield.png">
+            <img id="staff" src="staff.png">
+            <img id="pet" src="slime_blue.png">
+        </div>
+
+        <div class="name-tag">멋진 이순신 <span class="level-badge">Lv.35</span></div>
+
+        <div class="inventory">
+            <div class="tab-title">모든 동물 친구들</div>
+            <div class="item-grid">
+                <button class="item-btn active" onclick="toggleItem('character', 'dog.png', this)">강아지</button>
+                <button class="item-btn" onclick="toggleItem('character', 'cat.png', this)">고양이</button>
+                <button class="item-btn" onclick="toggleItem('character', 'bear.png', this)">곰돌이</button>
+                <button class="item-btn" onclick="toggleItem('character', 'rabbit.png', this)">토끼</button>
+                <button class="item-btn" onclick="toggleItem('character', 'penguin.png', this)">펭귄</button>
+                <button class="item-btn" onclick="toggleItem('character', 'frog.png', this)">개구리</button>
+                <button class="item-btn" onclick="toggleItem('character', 'pig.png', this)">돼지</button>
+                <button class="item-btn" onclick="toggleItem('character', 'chick.png', this)">병아리</button>
+                <button class="item-btn" onclick="toggleItem('character', 'baby_dragon.png', this)">애기용</button>
+                <button class="item-btn" onclick="toggleItem('character', 'elephant.png', this)">코끼리</button>
+            </div>
+
+            <div class="tab-title">전설의 장비 (On/Off)</div>
+            <div class="item-grid">
+                <button class="item-btn" onclick="toggleItem('staff', 'staff.png', this)">지팡이</button>
+                <button class="item-btn" onclick="toggleItem('shield', 'shield.png', this)">방패</button>
+                <button class="item-btn" onclick="toggleItem('cape', 'cape.png', this)">망또</button>
+                <button class="item-btn" onclick="toggleItem('wing', 'wing_gold.png', this)">날개</button>
+            </div>
+
+            <div class="tab-title">펫 (슬라임)</div>
+            <div class="item-grid">
+                <button class="item-btn" onclick="toggleItem('pet', 'slime_blue.png', this)">파란</button>
+                <button class="item-btn" onclick="toggleItem('pet', 'slime_pink.png', this)">분홍</button>
+                <button class="item-btn" onclick="toggleItem('pet', 'slime_yellow.png', this)">노랑</button>
+                <button class="item-btn" onclick="toggleItem('pet', 'slime_green.png', this)">초록</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleItem(id, fileName, btn) {
+            const element = document.getElementById(id);
+            const currentSrc = element.getAttribute('src');
+            // 스타일을 직접 확인하여 표시 여부 결정
+            const isShowing = window.getComputedStyle(element).display !== 'none';
+
+            if (isShowing && currentSrc.includes(fileName)) {
+                element.style.display = 'none';
+                btn.classList.remove('active');
+            } else {
+                element.style.display = 'block';
+                element.src = fileName;
+
+                if (id === 'character' || id === 'pet') {
+                    const siblings = btn.parentElement.querySelectorAll('.item-btn');
+                    siblings.forEach(s => s.classList.remove('active'));
+                }
+                btn.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
